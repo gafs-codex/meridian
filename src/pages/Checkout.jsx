@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
+import PayWithTestPay from "../components/PayWithTestPay";
 // import { supabase } from "../lib/supabase";
 
 export default function Checkout() {
@@ -302,7 +303,7 @@ export default function Checkout() {
 
                     </div>
 
-{/* 
+                    {/* 
                     <div className="payment">
 
                         <h2>Payment</h2>
@@ -444,6 +445,14 @@ export default function Checkout() {
                             ? "Opening payment..."
                             : `Pay $${total.toFixed(2)}`}
                     </button>
+
+                    <PayWithTestPay
+                        cartItems={cartItems}
+                        shipping={shipping}
+                        tax={tax}
+                        shippingMethod={shippingMethod}
+                        customer={form}
+                    />
 
                 </div>
 

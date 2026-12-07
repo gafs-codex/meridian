@@ -2508,6 +2508,60 @@ span {
     opacity: 1;
 }
 
+/* ── TestPay ───────────────────────────────────── */
+.pay-btn-alt {
+    width: 100%;
+    padding: 1rem;
+    margin-top: 0.75rem;
+    background: transparent;
+    color: #1a1a1a;
+    border: 1px solid #1a1a1a;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-size: 0.9rem;
+    font-family: "DM Sans", sans-serif;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.pay-btn-alt:hover:not(:disabled) {
+    background: #000;
+    color: #fff;
+}
+
+.pay-btn-alt:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pay-note {
+    margin-top: 0.6rem;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.8rem;
+    color: #746c63;
+    text-align: center;
+}
+
+.pay-error {
+    margin-top: 0.75rem;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.85rem;
+    color: #c0392b;
+}
+
+.checkout-success-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+}
+
+button.checkout-success-link {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid #1a1a1a;
+    cursor: pointer;
+}
+
 @keyframes toast-in {
     from {
         opacity: 0;

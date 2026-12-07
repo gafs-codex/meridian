@@ -20,6 +20,7 @@ import { FavoritesProvider } from "./context/FavoritesContext";
 import { CartProvider } from "./context/CartContext";
 import { ToastProvider } from "./context/ToastContext";
 import { useAuth } from "./context/AuthContext";
+import TestPayReturn from "./components/TestPayReturn";
 
 function App() {
   const { user, session, loading } = useAuth();
@@ -50,6 +51,7 @@ function App() {
                 <Route path="products/:slug" element={<ProductDetailsPage />} />
                 <Route path="orders/:orderId" element={<OrderDetailsPage />} />
                 <Route path="checkout/success" element={<CheckoutSuccess />} />
+                <Route path="checkout/testpay" element={<TestPayReturn />} />
                 <Route path="user" element={<User />} />
                 <Route path="favorites" element={<Favorites />} />
                 <Route path="story" element={<Story />} />

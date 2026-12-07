@@ -2132,6 +2132,8 @@ dd {
 .user-empty {
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
     gap: 1rem;
     color: #888;
     font-size: 0.9rem;
@@ -2144,6 +2146,8 @@ dd {
     letter-spacing: 0.08em;
     text-decoration: underline;
     text-underline-offset: 3px;
+    /* display: flex;
+    justify-content: center; */
 }
 
 .user-profile {

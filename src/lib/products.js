@@ -23,11 +23,12 @@ function formatProduct(product) {
 export async function getProducts() {
     const { data, error } = await supabase
         .from("products")
-        .select("*")
-        .order("created_at", { ascending: false });
+        .select("*");
+
+    console.log("Products returned:", data);
+    console.log("Products error:", error);
 
     if (error) {
-        console.error("Error fetching products:", error);
         throw error;
     }
 

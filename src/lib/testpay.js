@@ -1,6 +1,6 @@
 import { supabase } from "./supabase";
 
-const API = "http://localhost:4242";
+const API = import.meta.env.VITE_API_URL;
 
 async function authHeaders() {
     const { data: { session } } = await supabase.auth.getSession();

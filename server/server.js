@@ -12,6 +12,17 @@ const cors = require("cors");
 
 const app = express();
 
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        status: "ok",
+        message: "Meridian payment server is running"
+    });
+});
+
+app.get("/", (req, res) => {
+    res.send("Meridian API is running!");
+});
+
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 

@@ -18,14 +18,27 @@ app.use(
 );
 
 // ── TestPay ────────────────────────────────────────────────
-const supabaseAdmin = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, {
-    auth: { persistSession: false },
-});
+const supabaseAdmin = createClient(
+    process.env.SUPABASE_URL,
+    process.env.SUPABASE_SERVICE_ROLE_KEY,
+    {
+        auth: { persistSession: false },
+    });
 
 const TESTPAY_URL = (process.env.TESTPAY_URL || "").replace(/\/$/, "");
 const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:5173";
 const TC_PER_USD = Number(process.env.TC_PER_USD || 1);
 const toTC = (usd) => Math.round(Number(usd) * TC_PER_USD);
+
+const SITE_PUBLIC_URL = (process.env.SITE_PUBLIC_URL || "https://meridianstores.vercel.app").replace(/\/$/, "");
+
+// TestPay only accepts https images. Relative paths become full addresses on your live site.
+function publicImage(src) {
+    if (typeof src !== "string") return undefined;
+    if (src.startsWith("https://")) return src;
+    if (src.startsWith("/") && !src.startsWith("//")) return `${SITE_PUBLIC_URL}${src}`;
+    return undefined;
+}
 
 async function getUser(req) {
     const token = (req.headers.authorization || "").replace(/^Bearer /, "");
@@ -160,16 +173,21 @@ app.post("/api/testpay/checkout", async (req, res) => {
             }
 
             const image = Array.isArray(product.images) ? product.images[0] : null;
+
+            const imageSrc =
+                typeof image === "string"
+                    ? image
+                    : image?.src ?? image?.url ?? null;
+
             lines.push({
                 product_id: product.id,
                 product_name: product.name,
-                product_image: typeof image === "string" ? image : image?.src ?? image?.url ?? null,
+                product_image: publicImage(imageSrc) ?? null,
                 price: Number(product.price),
                 quantity,
                 color: item.color || null,
                 size: item.size || null,
             });
-            subtotal += Number(product.price) * quantity;
         }
 
         // Shipping and tax still come from the browser, as in your Stripe route.

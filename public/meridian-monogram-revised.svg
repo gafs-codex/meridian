@@ -1,0 +1,31 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 180 190">
+  <style>
+    .main-letter {
+      fill: #111111;
+    }
+
+    .sub-letter {
+      fill: #A65D45;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .main-letter {
+        fill: #F7F5EF;
+      }
+    }
+  </style>
+
+  <g text-anchor="middle"
+     font-family="Bodoni Moda, Didot, Times New Roman, serif">
+    <text class="main-letter"
+          x="84" y="132"
+          font-size="142"
+          letter-spacing="-10">M</text>
+
+    <text class="sub-letter"
+          x="148" y="166"
+          font-size="48">s</text>
+  </g>
+</svg>

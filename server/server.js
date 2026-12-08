@@ -11,11 +11,12 @@ const app = express();
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
-app.use(
-    cors({
-        origin: "http://localhost:5173",
-    })
-);
+app.use(cors({
+    origin: [
+        "http://localhost:5173",
+        "https://meridianstores.vercel.app"
+    ]
+}));
 
 // ── TestPay ────────────────────────────────────────────────
 const supabaseAdmin = createClient(
@@ -492,10 +493,8 @@ app.get("/api/checkout-session/:sessionId", async (req, res) => {
     }
 });
 
-const PORT = 4242;
+const PORT = process.env.PORT || 4242;
 
-app.listen(PORT, () => {
-    console.log(
-        `Stripe server running on http://localhost:${PORT}`
-    );
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
 });

@@ -7,16 +7,31 @@ import dotenv from "dotenv";
 
 dotenv.config({ path: "../.env.local" });
 
+const express = require("express");
+const cors = require("cors");
+
 const app = express();
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
+
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://meridianstores.vercel.app"
+];
+
 app.use(cors({
-    origin: [
-        "http://localhost:5173",
-        "https://meridianstores.vercel.app"
-    ]
+    origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+
+        return callback(new Error("Not allowed by CORS"));
+    },
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
 }));
+
 
 // ── TestPay ────────────────────────────────────────────────
 const supabaseAdmin = createClient(

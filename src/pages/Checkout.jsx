@@ -33,6 +33,14 @@ export default function Checkout() {
         phone: "",
     });
 
+    const REQUIRED = {
+        fullName: "Full name", email: "Email", address: "Address",
+        city: "City", postalCode: "Postal code", country: "Country",
+    };
+    const missing = Object.keys(REQUIRED).filter((k) => !String(form[k] ?? "").trim());
+    const formValid =
+        missing.length === 0 && /^\S+@\S+\.\S+$/.test(form.email) && cartItems.length > 0;
+
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
@@ -269,7 +277,7 @@ export default function Checkout() {
                                     Standard — 3–5 business days
                                 </span>
 
-                                <span>Free</span>
+                                <span>{standardShipping === 0 ? "Free" : `$${standardShipping.toFixed(2)}`}</span>
 
                             </label>
 
@@ -452,7 +460,13 @@ export default function Checkout() {
                         tax={tax}
                         shippingMethod={shippingMethod}
                         customer={form}
+                        disabled={!formValid}
                     />
+                    {!formValid && (
+                        <p className="checkout-hint">
+                            Complete your delivery details to pay with TestPay.
+                        </p>
+                    )}
 
                 </div>
 

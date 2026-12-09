@@ -175,6 +175,18 @@ app.post("/api/testpay/checkout", async (req, res) => {
             return res.status(400).json({ error: "Your cart is empty." });
         }
 
+        // ⬇️ ADD HERE
+        const required = ["fullName", "email", "address", "city", "postalCode", "country"];
+        const missing = required.filter((k) => !String(customer[k] ?? "").trim());
+        if (missing.length) {
+            return res.status(400).json({ error: "Please fill in all required shipping details." });
+        }
+        if (!/^\S+@\S+\.\S+$/.test(customer.email)) {
+            return res.status(400).json({ error: "Please enter a valid email address." });
+        }
+
+        // Prices come from YOUR database...
+
         // Prices come from YOUR database, never from the browser
         const ids = [...new Set(cartItems.map((item) => String(item.productId)))];
         const { data: products, error: productsError } = await supabaseAdmin
@@ -256,6 +268,23 @@ app.post("/api/testpay/checkout", async (req, res) => {
             throw itemsError;
         }
 
+        const items = lines.map((l) => ({
+            name: String(l.product_name).slice(0, 120),                       // max 120 characters
+            variant: [l.color, l.size].filter(Boolean).join(" · ").slice(0, 80) || undefined,
+            quantity: l.quantity,
+            amount: toTC(l.price * l.quantity),
+            image: l.product_image ?? undefined,
+        }));
+        if (shippingCost > 0) items.push({ name: "Shipping", quantity: 1, amount: toTC(shippingCost) });
+        if (taxCost > 0) items.push({ name: "Tax", quantity: 1, amount: toTC(taxCost) });
+
+        // Rounding each line separately can leave the sum off by a few TC. Fix it on the largest line.
+        const diff = amountTC - items.reduce((sum, i) => sum + i.amount, 0);
+        if (diff !== 0) {
+            const biggest = items.reduce((a, b) => (b.amount > a.amount ? b : a));
+            biggest.amount += diff;
+        }
+
         const response = await fetch(`${TESTPAY_URL}/api/public/v1/payments`, {
             method: "POST",
             headers: {
@@ -266,6 +295,7 @@ app.post("/api/testpay/checkout", async (req, res) => {
                 amount: amountTC,
                 description: `Meridian order ${order.id.slice(0, 8)}`,
                 reference: order.id,
+                items,
                 success_url: `${CLIENT_URL}/home/checkout/testpay?order=${order.id}`,
                 cancel_url: `${CLIENT_URL}/home/checkout`,
                 expires_in_hours: 1,

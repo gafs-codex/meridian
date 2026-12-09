@@ -213,6 +213,7 @@ app.post("/api/testpay/checkout", async (req, res) => {
                 color: item.color || null,
                 size: item.size || null,
             });
+            subtotal += Number(product.price) * quantity;
         }
 
         // Shipping and tax still come from the browser, as in your Stripe route.
